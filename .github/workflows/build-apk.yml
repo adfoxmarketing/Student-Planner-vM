@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Flutter 3.22.0
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.22.0'
+          channel: stable
+          cache: true
+      - name: Create Flutter Android project
+        run: flutter create . --org com.adfoxmarketing --project-name student_planner
+      - name: Add JitPack Maven repository
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/build.gradle')
+          text = p.read_text()
+          repo = "maven { url 'https://jitpack.io' }"
+          if repo not in text:
+              text = text.replace('repositories {', 'repositories {\n        ' + repo, 1)
+          p.write_text(text)
+          PY
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate launcher icons
+        run: flutter pub run flutter_launcher_icons
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

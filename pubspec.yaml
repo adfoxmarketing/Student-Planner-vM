@@ -1,0 +1,44 @@
+name: student_planner
+description: School Manager — offline bilingual planner for students and teachers.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.3
+  shared_preferences: ^2.2.3
+  flutter_local_notifications: ^17.1.2
+  timezone: ^0.9.3
+  image_picker: ^1.1.2
+  file_picker: ^8.0.3
+  open_filex: ^4.4.0
+  csv: ^6.0.0
+  share_plus: ^9.0.0
+  google_fonts: ^6.2.1
+  intl: ^0.19.0
+  flutter_secure_storage: ^9.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon.png
+  adaptive_icon_background: '#2563EB'
+  adaptive_icon_foreground: assets/icon.png
