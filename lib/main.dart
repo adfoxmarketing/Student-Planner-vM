@@ -113,6 +113,8 @@ class _LicenseState extends State<LicenseScreen> { final c = TextEditingControll
     );
   }
 
+}
+
 class RoleScreen extends StatelessWidget { final AppState state; final ValueChanged<String> onSelected; const RoleScreen(this.state, {required this.onSelected, super.key});
   @override Widget build(BuildContext context) => Scaffold(body: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Column(children: [Icon(Icons.school, size: 76, color: blue), const SizedBox(height: 16), Text(state.t('Welcome to School Manager', 'مرحباً بك في مدير المدرسة'), style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center), const SizedBox(height: 8), Text(state.t('Choose your workspace', 'اختر مساحة العمل الخاصة بك')), const SizedBox(height: 28), _role(context, 'teacher', Icons.co_present, state.t('Teacher', 'المعلم')), _role(context, 'student', Icons.backpack, state.t('Student', 'الطالب')), const SizedBox(height: 20), TextButton(onPressed: state.toggleLang, child: Text(state.t('العربية', 'English')))]))));
   Widget _role(BuildContext c, String value, IconData icon, String label) {
