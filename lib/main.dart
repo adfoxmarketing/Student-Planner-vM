@@ -58,7 +58,7 @@ void main() async { WidgetsFlutterBinding.ensureInitialized(); final state = App
 
 class App extends StatelessWidget {
   final AppState state; const App(this.state, {super.key});
-  @override Widget build(BuildContext context) => AnimatedBuilder(animation: state, builder: (_, __) => MaterialApp(debugShowCheckedModeBanner: false, title: 'School Manager', theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: blue, brightness: Brightness.light), useMaterial3: true, textTheme: GoogleFonts.cairoTextTheme()), darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: blue, brightness: Brightness.dark), useMaterial3: true, textTheme: GoogleFonts.cairoTextTheme(ThemeData.dark().textTheme)), themeMode: state.dark ? ThemeMode.dark : ThemeMode.light, home: Directionality(textDirection: state.rtl ? TextDirection.rtl : TextDirection.ltr, child: Gate(state))));
+  @override Widget build(BuildContext context) => AnimatedBuilder(animation: state, builder: (_, __) => MaterialApp(debugShowCheckedModeBanner: false, title: 'School Manager', theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: blue, brightness: Brightness.light), useMaterial3: true, textTheme: GoogleFonts.cairoTextTheme()), darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: blue, brightness: Brightness.dark), useMaterial3: true, textTheme: GoogleFonts.cairoTextTheme(ThemeData.dark().textTheme)), themeMode: state.dark ? ThemeMode.dark : ThemeMode.light, home: Gate(state)));
 }
 
 class Gate extends StatefulWidget { final AppState state; const Gate(this.state, {super.key}); @override State<Gate> createState() => _GateState(); }
